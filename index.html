@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jagpreet &amp; Simran</title>
+  <meta name="theme-color" content="#8C2F39">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Hind:wght@400;500&family=Marcellus&family=Noto+Sans+Gurmukhi:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main id="top">
+
+    <!-- 1. HERO -->
+    <header class="hero">
+      <div class="phulkari" aria-hidden="true"></div>
+      <div class="hero-inner">
+        <p class="small-line" id="hero-small"></p>
+        <h1 class="names" id="hero-names"></h1>
+        <p class="under-names" id="hero-under"></p>
+        <p class="date-line" id="hero-date"></p>
+
+        <section class="countdown" aria-live="off">
+          <p class="countdown-heading" id="cd-heading"></p>
+          <div class="countdown-grid" id="cd-grid"></div>
+          <p class="countdown-done" id="cd-done" hidden></p>
+        </section>
+
+        <a class="scroll-hint" href="#blessings"><span id="hero-scroll"></span><span class="arrow" aria-hidden="true"></span></a>
+      </div>
+      <div class="phulkari" aria-hidden="true"></div>
+    </header>
+
+    <!-- 2. FAMILY BLESSINGS -->
+    <section class="section blessings reveal" id="blessings">
+      <h2 id="bl-heading"></h2>
+      <div id="bl-grandparents" class="elders"></div>
+      <div class="diamond-rule" aria-hidden="true"></div>
+      <p class="parents-line" id="bl-parents"></p>
+      <p class="person" id="bl-groom"></p>
+      <p class="joiner" id="bl-joiner"></p>
+      <p class="person" id="bl-bride"></p>
+      <p class="bride-parents" id="bl-bride-parents"></p>
+      <div class="diamond-rule" aria-hidden="true"></div>
+      <p class="closing" id="bl-closing"></p>
+    </section>
+
+    <!-- (Space reserved: a Gurmukhi verse / Four Laavan section can go here later) -->
+
+    <!-- 3. EVENTS -->
+    <section class="section events" id="events">
+      <div class="phulkari thin" aria-hidden="true"></div>
+      <h2 id="ev-heading" class="reveal"></h2>
+      <div class="event-list" id="ev-list"></div>
+    </section>
+
+    <!-- Stage E sections (Winter Advisory, Stay with us, RSVP, Footer) go here -->
+
+    <div class="phulkari" aria-hidden="true"></div>
+  </main>
+
+  <script src="content.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

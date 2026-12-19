@@ -1,0 +1,141 @@
+/* Palette: Wine, Sage & Ivory */
+:root {
+  --wine: #8C2F39;
+  --wine-dark: #5E1F27;
+  --sage: #8FA58B;
+  --sage-dark: #5F7A5B;
+  --ivory: #F6F1E7;
+  --card: #FFFDF8;
+  --gold: #C2A15A;
+  --ink: #3A2426;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--ivory);
+  color: var(--ink);
+  font-family: "Hind", "Noto Sans Gurmukhi", system-ui, sans-serif;
+  font-size: 17px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3, p { margin: 0; }
+h2 {
+  font-family: "Marcellus", Georgia, serif;
+  font-weight: 400;
+  font-size: 1.7rem;
+  color: var(--wine);
+  text-align: center;
+  letter-spacing: .02em;
+}
+a:focus-visible, button:focus-visible { outline: 3px solid var(--sage-dark); outline-offset: 3px; }
+
+/* ---------- Phulkari band (diamonds drawn with SVG) ---------- */
+.phulkari {
+  height: 28px;
+  background-color: var(--ivory);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='84' height='28' viewBox='0 0 84 28'%3E%3Cg fill='none' stroke-width='3'%3E%3Cpath d='M14 3 25 14 14 25 3 14Z' stroke='%238C2F39'/%3E%3Cpath d='M42 3 53 14 42 25 31 14Z' stroke='%23C2A15A'/%3E%3Cpath d='M70 3 81 14 70 25 59 14Z' stroke='%235F7A5B'/%3E%3C/g%3E%3Cpath d='M14 10 18 14 14 18 10 14Z' fill='%23C2A15A'/%3E%3Cpath d='M42 10 46 14 42 18 38 14Z' fill='%235F7A5B'/%3E%3Cpath d='M70 10 74 14 70 18 66 14Z' fill='%238C2F39'/%3E%3C/svg%3E");
+  background-repeat: repeat-x;
+  background-position: center;
+}
+.phulkari.thin { height: 28px; margin-bottom: 36px; opacity: .9; }
+
+.diamond-rule {
+  width: 120px; height: 14px; margin: 26px auto;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='14' viewBox='0 0 120 14'%3E%3Cpath d='M0 7h46M74 7h46' stroke='%23C2A15A' stroke-width='1.5'/%3E%3Cpath d='M60 1 66 7 60 13 54 7Z' fill='%238C2F39'/%3E%3C/svg%3E") center/contain no-repeat;
+}
+
+/* ---------- Hero ---------- */
+.hero {
+  min-height: 100vh; min-height: 100svh;
+  display: flex; flex-direction: column; justify-content: space-between;
+  text-align: center;
+}
+.hero-inner { padding: 36px 20px 28px; max-width: 720px; margin: 0 auto; width: 100%; }
+.small-line, .under-names {
+  font-family: "Marcellus", Georgia, serif;
+  font-size: 1.05rem; letter-spacing: .08em; color: var(--sage-dark);
+}
+.names {
+  font-family: "Great Vibes", "Brush Script MT", cursive;
+  font-weight: 400;
+  font-size: clamp(3.3rem, 16vw, 6.5rem);
+  line-height: 1.15;
+  color: var(--wine);
+  margin: 14px 0 10px;
+}
+.date-line {
+  font-family: "Marcellus", Georgia, serif;
+  font-size: 1.35rem; color: var(--ink);
+  margin-top: 22px; padding: 10px 0;
+  border-top: 1px solid var(--gold); border-bottom: 1px solid var(--gold);
+  display: inline-block;
+}
+.countdown { margin-top: 34px; }
+.countdown-heading { font-size: .95rem; letter-spacing: .12em; text-transform: uppercase; color: var(--sage-dark); margin-bottom: 12px; }
+.countdown-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; max-width: 420px; margin: 0 auto; }
+.cd-box { background: var(--card); border: 1px solid var(--gold); border-radius: 12px; padding: 12px 4px 8px; }
+.cd-num { display: block; font-family: "Marcellus", Georgia, serif; font-size: 1.9rem; line-height: 1.1; color: var(--wine); font-variant-numeric: tabular-nums; }
+.cd-label { display: block; font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; color: var(--ink); }
+.countdown-done { font-family: "Great Vibes", cursive; font-size: 3rem; color: var(--wine); }
+.scroll-hint {
+  display: inline-flex; flex-direction: column; align-items: center; gap: 6px;
+  margin-top: 30px; color: var(--sage-dark); text-decoration: none;
+  font-size: .85rem; letter-spacing: .1em; text-transform: uppercase;
+}
+.scroll-hint .arrow { width: 10px; height: 10px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg); animation: nudge 1.8s ease-in-out infinite; }
+@keyframes nudge { 0%,100% { transform: translateY(0) rotate(45deg); } 50% { transform: translateY(6px) rotate(45deg); } }
+
+/* ---------- Sections ---------- */
+.section { padding: 56px 20px; max-width: 760px; margin: 0 auto; }
+.blessings { text-align: center; }
+.elders p { font-family: "Marcellus", Georgia, serif; font-size: 1.15rem; margin-top: 14px; }
+.parents-line { max-width: 30em; margin: 0 auto; }
+.person { font-family: "Great Vibes", cursive; font-size: clamp(2.6rem, 11vw, 3.6rem); line-height: 1.2; color: var(--wine); margin-top: 12px; }
+.joiner { font-family: "Marcellus", Georgia, serif; letter-spacing: .15em; color: var(--sage-dark); margin-top: 6px; }
+.bride-parents { margin-top: 6px; }
+.closing { font-family: "Marcellus", Georgia, serif; font-size: 1.2rem; color: var(--wine); }
+
+.events { max-width: 1100px; padding-top: 0; }
+.event-list { display: grid; gap: 18px; margin-top: 28px; grid-template-columns: 1fr; }
+@media (min-width: 720px) { .event-list { grid-template-columns: 1fr 1fr; } }
+.event-card {
+  background: var(--card);
+  border: 1px solid var(--gold);
+  border-top: 5px solid var(--wine);
+  border-radius: 14px;
+  padding: 22px 20px 20px;
+  text-align: center;
+  display: flex; flex-direction: column; align-items: center;
+}
+.event-card:nth-child(even) { border-top-color: var(--sage-dark); }
+.event-icon { width: 44px; height: 44px; color: var(--wine); }
+.event-card:nth-child(even) .event-icon { color: var(--sage-dark); }
+.event-card h3 { font-family: "Marcellus", Georgia, serif; font-weight: 400; font-size: 1.5rem; color: var(--wine); margin: 8px 0 6px; }
+.event-date { font-weight: 500; }
+.event-time { color: var(--wine-dark); font-weight: 500; }
+.event-venue { margin-top: 6px; }
+.event-extra { margin-top: 16px; padding-top: 14px; border-top: 1px dashed var(--gold); width: 100%; }
+.event-extra ul { list-style: none; padding: 0; margin: 8px 0 0; }
+.event-extra li { font-weight: 500; color: var(--wine-dark); }
+.btn-row { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 16px; }
+.event-card > .btn-row:last-child { margin-top: auto; padding-top: 16px; }
+.btn {
+  display: inline-block; min-height: 44px; padding: 10px 16px;
+  border-radius: 999px; border: 1.5px solid var(--wine);
+  font: 500 .95rem "Hind", system-ui, sans-serif; text-decoration: none;
+  color: var(--wine); background: transparent; cursor: pointer;
+}
+.btn.solid { background: var(--wine); color: #fff; }
+.btn:hover { background: var(--wine-dark); border-color: var(--wine-dark); color: #fff; }
+
+/* ---------- Gentle scroll animation ---------- */
+.reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .7s ease; }
+.reveal.in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .reveal { opacity: 1; transform: none; transition: none; }
+  .scroll-hint .arrow { animation: none; }
+}

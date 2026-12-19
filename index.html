@@ -23,24 +23,24 @@
   <main id="top">
 
     <!-- 1. HERO -->
-    <header class="hero">
-      <div class="phulkari" aria-hidden="true"></div>
-      <div class="hero-inner">
-        <p class="small-line" id="hero-small"></p>
-        <h1 class="names" id="hero-names"></h1>
-        <p class="under-names" id="hero-under"></p>
-        <p class="date-line" id="hero-date"></p>
-
-        <section class="countdown" aria-live="off">
-          <p class="countdown-heading" id="cd-heading"></p>
-          <div class="countdown-grid" id="cd-grid"></div>
-          <p class="countdown-done" id="cd-done" hidden></p>
-        </section>
-
-        <a class="scroll-hint" href="#blessings"><span id="hero-scroll"></span><span class="arrow" aria-hidden="true"></span></a>
+    <header class="hero art">
+      <div class="hero-art-frame" role="img" aria-label="Illustration of a bride and groom seated before a Gurudwara">
+        <div class="hero-inner">
+          <p class="small-line" id="hero-small"></p>
+          <h1 class="names" id="hero-names"></h1>
+          <p class="under-names" id="hero-under"></p>
+          <p class="date-line" id="hero-date"></p>
+        </div>
       </div>
-      <div class="phulkari" aria-hidden="true"></div>
     </header>
+    <div class="hero-below">
+      <section class="countdown" aria-live="off">
+        <p class="countdown-heading" id="cd-heading"></p>
+        <div class="countdown-grid" id="cd-grid"></div>
+        <p class="countdown-done" id="cd-done" hidden></p>
+      </section>
+      <a class="scroll-hint" href="#blessings"><span id="hero-scroll"></span><span class="arrow" aria-hidden="true"></span></a>
+    </div>
 
     <!-- 2. FAMILY BLESSINGS -->
     <section class="section blessings reveal" id="blessings">
@@ -107,6 +107,7 @@
     <span id="music-label"></span>
   </button>
 
+  <script src="assets/hero-image.js"></script>
   <script src="content.js"></script>
   <script src="script.js"></script>
 </body>

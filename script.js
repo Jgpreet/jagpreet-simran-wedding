@@ -213,6 +213,11 @@
     }).catch(function () {});
   })();
 
+  /* ---------- Opening picture ---------- */
+  if (window.HERO_IMAGE) {
+    document.documentElement.style.setProperty("--hero-img", 'url("' + window.HERO_IMAGE + '")');
+  }
+
   /* ---------- Falling petals ---------- */
   (function () {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;

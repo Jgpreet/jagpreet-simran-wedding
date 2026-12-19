@@ -185,3 +185,23 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--sage-dark); out
   .reveal { opacity: 1; transform: none; transition: none; }
   .scroll-hint .arrow { animation: none; }
 }
+
+/* ---------- Hero with artwork ---------- */
+.hero.art { position: relative; display: block; min-height: 0; overflow: hidden; background: #e9dccb; }
+.hero.art::before {
+  content: ""; position: absolute; inset: -40px;
+  background: var(--hero-img) center/cover no-repeat;
+  filter: blur(22px); transform: scale(1.08);
+}
+.hero-art-frame {
+  position: relative; width: 100%; max-width: 66.667vh; max-width: 66.667svh; margin: 0 auto;
+  aspect-ratio: 2 / 3; background: var(--hero-img) center/cover no-repeat;
+  box-shadow: 0 0 40px rgba(58, 36, 38, .35);
+  container-type: inline-size;
+}
+.hero.art .hero-inner { position: absolute; left: 16%; right: 16%; top: 3%; padding: 0; width: auto; max-width: none; }
+.hero.art .names { font-size: 12cqw; margin: 1.2cqw 0 .6cqw; line-height: 1.02; text-shadow: 0 0 14px rgba(255, 253, 248, .95); }
+.hero.art .small-line, .hero.art .under-names { font-size: 3cqw; color: var(--wine-dark); letter-spacing: .04em; }
+.hero.art .date-line { font-size: 3.9cqw; margin-top: 2cqw; padding: 1cqw 0; }
+.hero-below { text-align: center; padding: 26px 20px 30px; }
+.hero-below .countdown { margin-top: 0; }

@@ -213,6 +213,28 @@
     }).catch(function () {});
   })();
 
+  /* ---------- Falling petals ---------- */
+  (function () {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    var colors = ["#8C2F39", "#C2A15A", "#E9B7BD", "#FFFDF8", "#D9697A", "#8FA58B"];
+    var layer = el("div", "petals");
+    layer.setAttribute("aria-hidden", "true");
+    var count = window.innerWidth < 700 ? 16 : 30;
+    for (var i = 0; i < count; i++) {
+      var p = el("span", "petal");
+      var size = 8 + Math.random() * 9;
+      p.style.left = (Math.random() * 100) + "%";
+      p.style.width = size + "px";
+      p.style.height = (size * 0.7) + "px";
+      p.style.background = colors[i % colors.length];
+      p.style.setProperty("--sway", (Math.random() * 120 - 60) + "px");
+      p.style.animationDuration = (9 + Math.random() * 9) + "s";
+      p.style.animationDelay = (-Math.random() * 18) + "s";
+      layer.appendChild(p);
+    }
+    document.body.appendChild(layer);
+  })();
+
   /* ---------- Gentle reveal on scroll ---------- */
   var items = document.querySelectorAll(".reveal");
   if (!("IntersectionObserver" in window) || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {

@@ -163,6 +163,20 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--sage-dark); out
 .music-btn[hidden] { display: none; }
 .music-btn svg { width: 20px; height: 20px; }
 
+/* ---------- Falling petals ---------- */
+.petals { position: fixed; inset: 0; overflow: hidden; pointer-events: none; z-index: 5; }
+.petal {
+  position: absolute; top: -24px;
+  border-radius: 80% 0 80% 0; opacity: .85;
+  animation-name: petal-fall; animation-timing-function: linear; animation-iteration-count: infinite;
+}
+@keyframes petal-fall {
+  0% { transform: translate3d(0, 0, 0) rotate(0deg); }
+  50% { transform: translate3d(var(--sway), 55vh, 0) rotate(200deg); }
+  100% { transform: translate3d(0, 110vh, 0) rotate(400deg); }
+}
+@media (prefers-reduced-motion: reduce) { .petals { display: none; } }
+
 /* ---------- Gentle scroll animation ---------- */
 .reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .7s ease; }
 .reveal.in { opacity: 1; transform: none; }

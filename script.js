@@ -132,6 +132,87 @@
     $("ev-list").appendChild(card);
   });
 
+  /* ---------- Winter Advisory ---------- */
+  var W = C.winter;
+  $("wi-heading").textContent = W.heading;
+  $("wi-sub").textContent = W.subheading;
+  W.stats.forEach(function (st) {
+    var box = el("div", "stat");
+    box.appendChild(el("span", "stat-label", st.label));
+    box.appendChild(el("span", "stat-value", st.value));
+    if (st.after) box.appendChild(el("span", "stat-after", st.after));
+    $("wi-stats").appendChild(box);
+  });
+  $("wi-note").textContent = W.note;
+  W.highlight.forEach(function (line) { $("wi-highlight").appendChild(el("div", "", line)); });
+  W.tips.forEach(function (t) {
+    var li = el("li", "reveal");
+    li.appendChild(el("strong", "", t.title));
+    li.appendChild(document.createTextNode(" " + t.text));
+    $("wi-tips").appendChild(li);
+  });
+
+  /* ---------- Stay with us ---------- */
+  $("st-heading").textContent = C.stay.heading;
+  $("st-text").textContent = C.stay.text;
+
+  /* ---------- RSVP ---------- */
+  var R = C.rsvp;
+  $("rs-heading").textContent = R.heading;
+  $("rs-by").textContent = R.replyBy;
+  var msLeft = new Date(R.deadline).getTime() - Date.now();
+  if (msLeft <= 0) {
+    $("rs-left").textContent = R.afterDeadline;
+    $("rs-button").hidden = true;
+  } else {
+    var days = Math.ceil(msLeft / 86400000);
+    $("rs-left").textContent = days === 1 ? R.daysLeftOne : R.daysLeftMany.replace("{number}", days);
+    $("rs-button").textContent = R.button;
+    $("rs-button").href = R.formLink;
+  }
+
+  /* ---------- Footer ---------- */
+  $("ft-1").textContent = C.footer.line1;
+  $("ft-2").textContent = C.footer.line2;
+
+  /* ---------- Music ----------
+     Phones only allow sound after a tap, so the gurbani starts
+     the first time the guest taps anywhere on the page. */
+  (function () {
+    var M = C.music, btn = $("music-btn"), label = $("music-label"), icon = $("music-icon");
+    var PLAY = "M8 5v14l11-7z", PAUSE = "M6 5h4v14H6zM14 5h4v14h-4z";
+    var audio = null, autoStarted = false;
+    function show() {
+      var playing = audio && !audio.paused;
+      label.textContent = playing ? M.pause : M.play;
+      icon.setAttribute("d", playing ? PAUSE : PLAY);
+      btn.setAttribute("aria-pressed", playing ? "true" : "false");
+    }
+    function firstTap(e) {
+      if (autoStarted || !audio) return;
+      if (e && e.target && e.target.closest && e.target.closest("#music-btn")) return;
+      audio.play().then(function () { autoStarted = true; stopListening(); }).catch(function () {});
+    }
+    var EVENTS = ["click", "touchend", "keydown"];
+    function stopListening() { EVENTS.forEach(function (n) { document.removeEventListener(n, firstTap); }); }
+    fetch(M.file, { method: "HEAD" }).then(function (r) {
+      if (!r.ok) return;
+      audio = new Audio();
+      audio.preload = "none";
+      audio.src = M.file;
+      audio.addEventListener("play", show);
+      audio.addEventListener("pause", show);
+      audio.addEventListener("ended", show);
+      btn.hidden = false;
+      show();
+      btn.addEventListener("click", function () {
+        autoStarted = true; stopListening();
+        if (audio.paused) audio.play().catch(function () {}); else audio.pause();
+      });
+      EVENTS.forEach(function (n) { document.addEventListener(n, firstTap); });
+    }).catch(function () {});
+  })();
+
   /* ---------- Gentle reveal on scroll ---------- */
   var items = document.querySelectorAll(".reveal");
   if (!("IntersectionObserver" in window) || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {

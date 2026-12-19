@@ -105,7 +105,65 @@ const CONTENT = {
       start: "2027-02-28T19:00:00+05:30",
       end: ""
     }
-  ]
+  ],
+
+  /* ---------- Winter Advisory ----------
+     Re-check the weather about a week before and update the
+     three "value" numbers below if needed. */
+  winter: {
+    heading: "Winter Advisory",
+    subheading: "Late February in Punjab and Haryana",
+    stats: [
+      { value: "23°C", label: "Days around" },
+      { value: "10°C", label: "Nights around" },
+      { value: "2 to 3 days", label: "Rain on", after: "of the month" }
+    ],
+    note: "Typical for late February, not a forecast.",
+    highlight: ["Chance of fog: Mornings, possibly.", "Chance of dancing anyway: Certain."],
+    tips: [
+      { title: "Shawls and jackets:", text: "Bring them. They go with every outfit, we promise." },
+      { title: "Warm dupattas:", text: "Pretty and practical. The best kind of accessory." },
+      { title: "Morning fog:", text: "Leave a little early for the Anand Karaj. The fog does not check the schedule." },
+      { title: "Running late?", text: "Blame the fog. We will pretend to believe you." },
+      { title: "Chai:", text: "The fastest way to warm your hands. Have two." }
+    ]
+  },
+
+  /* ---------- Stay with us ---------- */
+  stay: {
+    heading: "Stay with us",
+    text: "Coming from out of station? Please tick \"Yes\" in the RSVP form so we can plan for you."
+  },
+
+  /* ---------- RSVP ----------
+     formLink = the Google Form guests fill in.
+     deadline = last day to reply (end of that day, India time). */
+  rsvp: {
+    heading: "RSVP",
+    replyBy: "Kindly reply by 10 February 2027",
+    deadline: "2027-02-10T23:59:59+05:30",
+    daysLeftMany: "{number} days left to reply",
+    daysLeftOne: "1 day left to reply",
+    afterDeadline: "The RSVP date has passed. Please contact the family directly.",
+    button: "RSVP Here",
+    formLink: "https://docs.google.com/forms/d/e/1FAIpQLSdslGTIJQbQ3nB7MEdFWig62BC6UxYbU4BbEmWZ16CxeqcHsg/viewform"
+  },
+
+  /* ---------- Music ----------
+     file = where the mp3 lives in this repository.
+     The music starts the first time a guest taps the page.
+     Until the mp3 is uploaded, the button stays hidden. */
+  music: {
+    file: "assets/gurbani.mp3",
+    play: "Play",
+    pause: "Pause"
+  },
+
+  /* ---------- Footer ---------- */
+  footer: {
+    line1: "With love, Kamboj Family",
+    line2: "Jagpreet & Simran · 27.02.2027"
+  }
 
   /* ---------- A place for later ----------
      A Gurmukhi verse / Four Laavan section can be added here later.

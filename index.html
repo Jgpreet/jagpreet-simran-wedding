@@ -5,6 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Jagpreet &amp; Simran</title>
   <meta name="theme-color" content="#8C2F39">
+  <meta name="description" content="Together with their families, Jagpreet &amp; Simran invite you to celebrate their wedding. Saturday, 27 February 2027">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Jagpreet &amp; Simran">
+  <meta property="og:description" content="Together with their families, Jagpreet &amp; Simran invite you to celebrate their wedding. Saturday, 27 February 2027">
+  <meta property="og:url" content="https://jgpreet.github.io/jagpreet-simran-wedding/">
+  <meta property="og:image" content="https://jgpreet.github.io/jagpreet-simran-wedding/assets/preview.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Hind:wght@400;500&family=Marcellus&family=Noto+Sans+Gurmukhi:wght@400;600&display=swap" rel="stylesheet">
@@ -56,10 +65,47 @@
       <div class="event-list" id="ev-list"></div>
     </section>
 
-    <!-- Stage E sections (Winter Advisory, Stay with us, RSVP, Footer) go here -->
+    <!-- 4. WINTER ADVISORY -->
+    <section class="section winter" id="winter">
+      <div class="phulkari thin" aria-hidden="true"></div>
+      <h2 id="wi-heading" class="reveal"></h2>
+      <p class="subheading reveal" id="wi-sub"></p>
+      <div class="stats reveal" id="wi-stats"></div>
+      <p class="note reveal" id="wi-note"></p>
+      <div class="highlight reveal" id="wi-highlight"></div>
+      <ul class="tips" id="wi-tips"></ul>
+    </section>
 
-    <div class="phulkari" aria-hidden="true"></div>
+    <!-- 5. STAY WITH US -->
+    <section class="section stay reveal" id="stay">
+      <div class="phulkari thin" aria-hidden="true"></div>
+      <h2 id="st-heading"></h2>
+      <p class="lead" id="st-text"></p>
+    </section>
+
+    <!-- 6. RSVP -->
+    <section class="section rsvp reveal" id="rsvp">
+      <div class="phulkari thin" aria-hidden="true"></div>
+      <h2 id="rs-heading"></h2>
+      <p class="lead" id="rs-by"></p>
+      <p class="days-left" id="rs-left"></p>
+      <a class="btn solid big" id="rs-button" target="_blank" rel="noopener"></a>
+    </section>
+
+    <!-- 7. FOOTER -->
+    <footer class="footer">
+      <div class="phulkari" aria-hidden="true"></div>
+      <p class="footer-1" id="ft-1"></p>
+      <p class="footer-2" id="ft-2"></p>
+      <div class="phulkari" aria-hidden="true"></div>
+    </footer>
   </main>
+
+  <!-- Music button (appears only once the mp3 is uploaded) -->
+  <button class="music-btn" id="music-btn" type="button" hidden>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path id="music-icon" fill="currentColor" d="M8 5v14l11-7z"/></svg>
+    <span id="music-label"></span>
+  </button>
 
   <script src="content.js"></script>
   <script src="script.js"></script>

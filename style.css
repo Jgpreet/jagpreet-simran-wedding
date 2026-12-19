@@ -131,6 +131,38 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--sage-dark); out
 .btn.solid { background: var(--wine); color: #fff; }
 .btn:hover { background: var(--wine-dark); border-color: var(--wine-dark); color: #fff; }
 
+/* ---------- Winter Advisory, Stay, RSVP, Footer ---------- */
+.winter, .stay, .rsvp { text-align: center; padding-top: 0; }
+.subheading { font-family: "Marcellus", Georgia, serif; color: var(--sage-dark); letter-spacing: .06em; margin-top: 6px; }
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 24px; }
+.stat { background: var(--card); border: 1px solid var(--gold); border-radius: 12px; padding: 14px 6px; }
+.stat-label, .stat-after { display: block; font-size: .8rem; letter-spacing: .04em; color: var(--ink); }
+.stat-value { display: block; font-family: "Marcellus", Georgia, serif; font-size: 1.45rem; line-height: 1.25; color: var(--wine); }
+.note { font-size: .9rem; color: var(--sage-dark); margin-top: 10px; font-style: italic; }
+.highlight { margin: 26px auto 0; padding: 16px 14px; background: var(--wine); color: #fff; border-radius: 14px; font-family: "Marcellus", Georgia, serif; font-size: 1.1rem; }
+.tips { list-style: none; padding: 0; margin: 22px 0 0; text-align: left; display: grid; gap: 10px; }
+.tips li { background: var(--card); border-left: 4px solid var(--sage); border-radius: 0 10px 10px 0; padding: 12px 14px; }
+.tips strong { color: var(--wine); font-weight: 500; }
+.lead { font-size: 1.1rem; max-width: 30em; margin: 14px auto 0; }
+.days-left { margin-top: 6px; color: var(--wine-dark); font-weight: 500; }
+.btn.big { margin-top: 20px; font-size: 1.1rem; padding: 13px 34px; }
+.footer { text-align: center; margin-top: 20px; }
+.footer-1 { font-family: "Great Vibes", cursive; font-size: 2.4rem; color: var(--wine); padding: 36px 16px 0; line-height: 1.2; }
+.footer-2 { font-family: "Marcellus", Georgia, serif; letter-spacing: .1em; color: var(--sage-dark); padding: 8px 16px 36px; }
+
+/* ---------- Music button ---------- */
+.music-btn {
+  position: fixed; right: 14px; bottom: 14px; z-index: 10;
+  display: inline-flex; align-items: center; gap: 6px;
+  min-height: 46px; padding: 8px 16px 8px 12px;
+  border-radius: 999px; border: 1.5px solid var(--gold);
+  background: var(--wine); color: #fff; cursor: pointer;
+  font: 500 .95rem "Hind", system-ui, sans-serif;
+  box-shadow: 0 4px 14px rgba(58, 36, 38, .3);
+}
+.music-btn[hidden] { display: none; }
+.music-btn svg { width: 20px; height: 20px; }
+
 /* ---------- Gentle scroll animation ---------- */
 .reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .7s ease; }
 .reveal.in { opacity: 1; transform: none; }

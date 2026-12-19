@@ -18,6 +18,7 @@ const CONTENT = {
     names: "Jagpreet & Simran",
     underNames: "invite you to celebrate their wedding",
     dateLine: "Saturday, 27 February 2027",
+    tapPrompt: "Touch the screen to continue",
     scrollHint: "Scroll down"
   },
 

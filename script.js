@@ -19,6 +19,17 @@
   $("hero-date").textContent = C.hero.dateLine;
   $("hero-scroll").textContent = C.hero.scrollHint;
 
+  /* ---------- Opening page: touch to continue ---------- */
+  (function () {
+    var hero = document.querySelector(".hero.art"), prompt = $("tap-prompt"), start = $("start");
+    if (!hero || !prompt || !start) return;
+    prompt.textContent = C.hero.tapPrompt;
+    var calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    hero.addEventListener("click", function () {
+      start.scrollIntoView({ behavior: calm ? "auto" : "smooth", block: "start" });
+    });
+  })();
+
   var B = C.blessings;
   $("bl-heading").textContent = B.heading;
   B.grandparents.forEach(function (g) { $("bl-grandparents").appendChild(el("p", "", g)); });

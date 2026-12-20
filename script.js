@@ -232,7 +232,7 @@
   /* ---------- Falling petals ---------- */
   (function () {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    var colors = ["#8C2F39", "#C2A15A", "#E9B7BD", "#FFFDF8", "#D9697A", "#8FA58B"];
+    var colors = ["#233E9A", "#C2A15A", "#8FA9D6", "#FFFDF8", "#F2A541", "#5B7BD5"];
     var layer = el("div", "petals");
     layer.setAttribute("aria-hidden", "true");
     var count = window.innerWidth < 700 ? 16 : 30;

@@ -50,7 +50,10 @@
 
   var B = C.blessings;
   $("bl-heading").textContent = B.heading;
-  B.grandparents.forEach(function (g) { $("bl-grandparents").appendChild(el("p", "", g)); });
+  B.grandparents.forEach(function (g, i) {
+    if (i > 0 && B.and) $("bl-grandparents").appendChild(el("p", "and-line", B.and));
+    $("bl-grandparents").appendChild(el("p", "", g));
+  });
   $("bl-parents").textContent = B.parentsLine;
   $("bl-groom").textContent = B.groom;
   $("bl-joiner").textContent = B.joiner;

@@ -40,7 +40,7 @@ const CONTENT = {
       "S. Gurmukh Singh & Sdn. Mohinder Kaur"
     ],
     and: "and",
-    parentsLine: "S. Sukhwinder Singh & Sdn. Rani request the pleasure of your company at the wedding of their son",
+    parentsLine: "S. Sukhwinder Singh & Sdn. Rani Kamboj request the pleasure of your company at the wedding of their son",
     groom: "Jagpreet Singh",
     joiner: "with",
     bride: "Simran Khubbar",

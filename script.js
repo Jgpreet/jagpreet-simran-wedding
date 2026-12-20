@@ -51,7 +51,7 @@
   var B = C.blessings;
   $("bl-heading").textContent = B.heading;
   B.grandparents.concat([B.parents]).forEach(function (g, i) {
-    if (i > 0) $("bl-grandparents").appendChild(el("p", "and-line", B.and));
+    if (i > 0 && i < B.grandparents.length) $("bl-grandparents").appendChild(el("p", "and-line", B.and));
     $("bl-grandparents").appendChild(el("p", "", g));
   });
   $("bl-parents").textContent = B.parentsLine;

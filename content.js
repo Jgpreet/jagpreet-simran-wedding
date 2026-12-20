@@ -16,7 +16,7 @@ const CONTENT = {
   hero: {
     smallLine: "Together with their families",
     names: "Jagpreet & Simran",
-    underNames: "invite you to celebrate their wedding",
+    underNames: "cordially invite you to celebrate their wedding",
     dateLine: "Saturday, 27 February 2027",
     tapPrompt: "Touch the screen to continue",
     scrollHint: "Scroll down"
@@ -39,12 +39,13 @@ const CONTENT = {
       "Late Sadhu Singh & Late Maya Kaur",
       "S. Gurmukh Singh & Sdn. Mohinder Kaur"
     ],
-    parentsLine: "S. Sukhwinder Singh & Sdn. Rani request the pleasure of your company at the wedding of their son",
+    and: "and",
+    parents: "S. Sukhwinder Singh & Sdn. Rani",
+    parentsLine: "request the pleasure of your company at the wedding of their son",
     groom: "Jagpreet Singh",
     joiner: "with",
     bride: "Simran Khubbar",
-    brideParents: "daughter of S. Kanwaljit Khubbar & Sdn. Charanjit Khubbar",
-    closing: "Graciously invited by Kamboj Family"
+    brideParents: "daughter of S. Kanwaljit Khubbar & Sdn. Charanjit Khubbar"
   },
 
   /* ---------- Events ----------
@@ -110,16 +111,14 @@ const CONTENT = {
 
   /* ---------- Winter Advisory ----------
      Re-check the weather about a week before and update the
-     three "value" numbers below if needed. */
+     two "value" numbers below if needed. */
   winter: {
     heading: "Winter Advisory",
     subheading: "Late February in Punjab and Haryana",
     stats: [
       { value: "23°C", label: "Days around" },
-      { value: "10°C", label: "Nights around" },
-      { value: "2 to 3 days", label: "Rain on", after: "of the month" }
+      { value: "10°C", label: "Nights around" }
     ],
-    note: "Typical for late February, not a forecast.",
     highlight: ["Chance of fog: Mornings, possibly.", "Chance of dancing anyway: Certain."],
     tips: [
       { title: "Shawls and jackets:", text: "Bring them. They go with every outfit, we promise." },
@@ -133,7 +132,7 @@ const CONTENT = {
   /* ---------- Stay with us ---------- */
   stay: {
     heading: "Stay with us",
-    text: "Coming from out of station? Please tick \"Yes\" in the RSVP form so we can plan for you."
+    text: "Coming from out of town? Please tick \"Yes\" in the RSVP form so we can plan for you."
   },
 
   /* ---------- RSVP ----------

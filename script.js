@@ -25,20 +25,40 @@
     if (!hero || !prompt || !start) return;
     prompt.textContent = C.hero.tapPrompt;
     var calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    hero.addEventListener("click", function () {
-      start.scrollIntoView({ behavior: calm ? "auto" : "smooth", block: "start" });
-    });
+    var gliding = false;
+    function glide() {
+      var root = document.documentElement;
+      var from = window.pageYOffset, to = from + start.getBoundingClientRect().top;
+      if (calm || !window.requestAnimationFrame) { window.scrollTo(0, to); return; }
+      if (gliding) return;
+      gliding = true;
+      var t0 = null, dur = 1900;
+      root.style.scrollBehavior = "auto";
+      function stop() { gliding = false; root.style.scrollBehavior = ""; }
+      function step(now) {
+        if (t0 === null) t0 = now;
+        var p = Math.min(1, (now - t0) / dur);
+        var e = p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+        window.scrollTo(0, from + (to - from) * e);
+        if (p < 1 && gliding) requestAnimationFrame(step); else stop();
+      }
+      ["wheel", "touchmove"].forEach(function (n) { window.addEventListener(n, function () { gliding = false; }, { passive: true, once: true }); });
+      requestAnimationFrame(step);
+    }
+    hero.addEventListener("click", glide);
   })();
 
   var B = C.blessings;
   $("bl-heading").textContent = B.heading;
-  B.grandparents.forEach(function (g) { $("bl-grandparents").appendChild(el("p", "", g)); });
+  B.grandparents.concat([B.parents]).forEach(function (g, i) {
+    if (i > 0) $("bl-grandparents").appendChild(el("p", "and-line", B.and));
+    $("bl-grandparents").appendChild(el("p", "", g));
+  });
   $("bl-parents").textContent = B.parentsLine;
   $("bl-groom").textContent = B.groom;
   $("bl-joiner").textContent = B.joiner;
   $("bl-bride").textContent = B.bride;
   $("bl-bride-parents").textContent = B.brideParents;
-  $("bl-closing").textContent = B.closing;
 
   /* ---------- Countdown (correct in every timezone) ---------- */
   var target = new Date(C.countdown.target).getTime();
@@ -154,7 +174,6 @@
     if (st.after) box.appendChild(el("span", "stat-after", st.after));
     $("wi-stats").appendChild(box);
   });
-  $("wi-note").textContent = W.note;
   W.highlight.forEach(function (line) { $("wi-highlight").appendChild(el("div", "", line)); });
   W.tips.forEach(function (t) {
     var li = el("li", "reveal");

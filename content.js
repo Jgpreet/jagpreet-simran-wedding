@@ -39,9 +39,7 @@ const CONTENT = {
       "Late Sadhu Singh & Late Maya Kaur",
       "S. Gurmukh Singh & Sdn. Mohinder Kaur"
     ],
-    and: "and",
-    parents: "S. Sukhwinder Singh & Sdn. Rani",
-    parentsLine: "request the pleasure of your company at the wedding of their son",
+    parentsLine: "S. Sukhwinder Singh & Sdn. Rani request the pleasure of your company at the wedding of their son",
     groom: "Jagpreet Singh",
     joiner: "with",
     bride: "Simran Khubbar",
